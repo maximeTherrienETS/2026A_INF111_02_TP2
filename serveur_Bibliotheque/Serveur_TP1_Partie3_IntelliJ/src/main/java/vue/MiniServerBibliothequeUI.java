@@ -1,6 +1,7 @@
 package vue;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 public class MiniServerBibliothequeUI extends JFrame {
@@ -39,9 +40,31 @@ public class MiniServerBibliothequeUI extends JFrame {
         configurerFenetrePrincipale();
         initialiserComposants();
 
-        ComposantTable composantTable = new ComposantTable("Yolo", 50, 10, new String[]{"saefwe", "awffefae"});
+        /*String[] colonnes = {"ID", "Nom", "Âge"};
 
-        this.getContentPane().add(composantTable);
+        Object[][] donnees = {
+                {1, "Alex", 24},
+                {2, "Marie", 22},
+                {3, "Thomas", 25}
+        };
+
+        DefaultTableModel model =
+                new DefaultTableModel(donnees, colonnes);
+
+        JTable table = new JTable(model);
+
+        JScrollPane scrollPane = new JScrollPane(table);
+
+        this.add(scrollPane, BorderLayout.CENTER);
+        this.setLocationRelativeTo(null);
+        //frame.setVisible(true);*/
+
+        ComposantTable composantTable = new ComposantTable("Liste des utilisateurs", 50, 100, new String[] {"Id", "Nom", "Type", "Authentifie"});
+        composantTable.setLocation(0, 5);
+
+        JScrollPane jScrollPane = composantTable.getjScrollPane();
+        this.add(jScrollPane, BorderLayout.CENTER);
+        this.setLocationRelativeTo(null);
     }
 
     public static void main(String[] args) {

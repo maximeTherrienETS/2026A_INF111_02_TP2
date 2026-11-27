@@ -5,6 +5,7 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/serveur_Bibliotheque/Serveur_TP1_Partie3_IntelliJ/pom.xml" />
+        <option value="$PROJECT_DIR$/client/MiniClient/pom.xml" />
       </list>
     </option>
   </component>
