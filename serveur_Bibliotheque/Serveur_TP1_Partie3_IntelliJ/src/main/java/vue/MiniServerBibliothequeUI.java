@@ -8,7 +8,7 @@ import java.awt.event.ActionListener;
 
 public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
     private JMenuItem miQuitter, miAjouterLivre, miAfficherLesStatistiques;
-
+    private PanneauConsole panneauConsole;
 
 
     private void configurerFenetrePrincipale() {
@@ -68,6 +68,14 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
         JScrollPane jScrollPane = composantTable.getjScrollPane();
         this.add(jScrollPane, BorderLayout.CENTER);
         this.setLocationRelativeTo(null);
+
+
+        panneauConsole = new PanneauConsole(null);
+        panneauConsole.setPreferredSize(new Dimension(800, 150));
+        this.add(panneauConsole, BorderLayout.SOUTH);
+
+        panneauConsole.ajouterMessage("Console du serveur de la bibliotheques");
+        panneauConsole.ajouterMessage("En attente des commandes des clients");
     }
 
     public static void main(String[] args) {

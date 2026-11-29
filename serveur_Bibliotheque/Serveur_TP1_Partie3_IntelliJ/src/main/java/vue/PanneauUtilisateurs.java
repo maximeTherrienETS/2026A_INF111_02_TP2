@@ -1,4 +1,4 @@
-package vue;
+/*package vue;
 
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
 import gestionnaireBibliotheque.Utilisateur;
@@ -22,4 +22,4 @@ public class PanneauUtilisateurs extends JPanel {
         ComposantTable composantTable = new ComposantTable("Liste des utilisateurs", 50, 100, new String[] {"Id", "Nom", "Type", "Authentifie"});
 
     }
-}
+}*/
