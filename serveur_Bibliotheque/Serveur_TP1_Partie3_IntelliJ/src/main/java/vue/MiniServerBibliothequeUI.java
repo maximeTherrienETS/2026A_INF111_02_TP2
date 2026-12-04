@@ -1,6 +1,7 @@
 package vue;
 
 import controleur.ControleurAjoutLivre;
+import controleur.ControleurStatistiquesBibliotheque;
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
 
 import javax.swing.*;
@@ -33,8 +34,10 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
         mApplication.add(miAjouterLivre);
         miAjouterLivre.addActionListener(this);
         mApplication.add(miAfficherLesStatistiques);
+        miAfficherLesStatistiques.addActionListener(this);
         mApplication.addSeparator();
         mApplication.add(miQuitter);
+        miQuitter.addActionListener(e -> System.exit(0));
 
         mb.add(mApplication);
 
@@ -79,6 +82,9 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == miAjouterLivre){
             new ControleurAjoutLivre(model, this);
+        }
+        if(e.getSource() == miAfficherLesStatistiques){
+            new ControleurStatistiquesBibliotheque(model, this);
         }
     }
 }

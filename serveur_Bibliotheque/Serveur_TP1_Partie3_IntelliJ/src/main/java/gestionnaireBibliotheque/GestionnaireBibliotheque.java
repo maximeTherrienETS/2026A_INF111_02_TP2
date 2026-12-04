@@ -1,10 +1,12 @@
 package gestionnaireBibliotheque;
 
+import observer.Observable;
+
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-public class GestionnaireBibliotheque {
+public class GestionnaireBibliotheque extends Observable {
     private Map<Integer, Utilisateur> utilisateurs;
     private Map<Integer, Utilisateur> utilisateursAuthentifies;
     private ListeLivres livres;
@@ -428,7 +430,12 @@ public class GestionnaireBibliotheque {
     public Map<Integer, Utilisateur> getUtilisateurs() {
         return utilisateurs;
     }
+
     public Map<Integer, Utilisateur> getUtilisateursAuthentifies() {
         return utilisateursAuthentifies;
+    }
+
+    public FilePrioriteReservations getReservationsEnAttente() {
+        return reservationsEnAttente;
     }
 }
