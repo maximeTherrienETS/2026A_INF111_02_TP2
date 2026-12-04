@@ -1,8 +1,10 @@
 package vue;
 
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
+import gestionnaireBibliotheque.Livre;
 
 import javax.swing.*;
+import java.util.Vector;
 
 public class PanneauLivres extends JPanel {
     private final GestionnaireBibliotheque gestionnaireBibliotheque;
@@ -11,7 +13,20 @@ public class PanneauLivres extends JPanel {
     public PanneauLivres(GestionnaireBibliotheque gestionnaireBibliotheque) {
         this.gestionnaireBibliotheque = gestionnaireBibliotheque;
 
+        Vector<Vector<String>> data = new Vector<>();
+
+        for (Livre livre : this.gestionnaireBibliotheque.getLivres()) {
+            Vector<String> row = new Vector<>();
+            row.add(Integer.toString(livre.getId()));
+            row.add(livre.getTitre());
+            row.add(livre.getAuteur());
+            row.add(livre.getCategorie());
+            row.add(livre.getStatut().toString());
+            data.add(row);
+        }
+
         ComposantTable composantTable = new ComposantTable("Liste des livres", 380, 500, new String[]{"Id", "Titre", "Auteur", "Categorie", "Statut"});
+        composantTable.mettreAJour(data);
         this.add(composantTable);
 
         this.setVisible(true);

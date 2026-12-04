@@ -421,6 +421,9 @@ public class GestionnaireBibliotheque {
         utilisateursAuthentifies.remove(idConnexion);
         return "END";
     }
+    public ListeLivres getLivres() {
+        return livres;
+    }
 
     public Map<Integer, Utilisateur> getUtilisateurs() {
         return utilisateurs;

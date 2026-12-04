@@ -26,7 +26,7 @@ public class PanneauUtilisateurs extends JPanel {
             row.add(Integer.toString(utilisateur.getId()));
             row.add(utilisateur.getNom());
             row.add(utilisateur.getTypeUtilisateur().toString());
-            row.add(this.utilisateursAuthentifie.containsValue(utilisateur) ? "OUI" : "NON");
+            row.add(this.utilisateursAuthentifie.containsValue(utilisateur) ? "Oui" : "Non");
             data.add(row);
         }
 

@@ -22,7 +22,12 @@ public class ComposantTable extends JPanel {
         this.nomColonnes = new Vector<>(Arrays.asList(nomsColonnes));
 
         Vector<Vector<String>> donnees = new Vector<>(0);
-        this.model = new DefaultTableModel(donnees, this.nomColonnes);
+        this.model = new DefaultTableModel(donnees, this.nomColonnes) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };;
 
         this.table = new JTable(model);
         this.table.getTableHeader().setReorderingAllowed(false);
