@@ -1,25 +1,39 @@
-/*package vue;
+package vue;
 
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
 import gestionnaireBibliotheque.Utilisateur;
 
 import javax.swing.*;
+import java.awt.*;
+import java.util.*;
 import java.util.List;
-import java.util.Map;
 
 public class PanneauUtilisateurs extends JPanel {
     private final GestionnaireBibliotheque gestionnaireBibliotheque;
     private ComposantTable tableUtilisateurs;
-    private List<Utilisateur> utilisateurAffiches;
+    private Map<Integer, Utilisateur> utilisateurAffiches;
+    private Map<Integer, Utilisateur> utilisateursAuthentifie;
 
     public PanneauUtilisateurs(GestionnaireBibliotheque gestionnaireBibliotheque) {
         this.gestionnaireBibliotheque = gestionnaireBibliotheque;
+        this.utilisateurAffiches = gestionnaireBibliotheque.getUtilisateurs();
+        this.utilisateursAuthentifie = gestionnaireBibliotheque.getUtilisateursAuthentifies();
 
-        for (Map.Entry<Integer, Utilisateur> utilisateur : gestionnaireBibliotheque.getUtilisateurs().entrySet()) {
-            utilisateurAffiches.add(utilisateur.getValue());
+        Vector<Vector<String>> data = new Vector<>();
+
+        for (Utilisateur utilisateur : utilisateurAffiches.values()) {
+            Vector<String> row = new Vector<>();
+            row.add(Integer.toString(utilisateur.getId()));
+            row.add(utilisateur.getNom());
+            row.add(utilisateur.getTypeUtilisateur().toString());
+            row.add(this.utilisateursAuthentifie.containsValue(utilisateur) ? "OUI" : "NON");
+            data.add(row);
         }
 
-        ComposantTable composantTable = new ComposantTable("Liste des utilisateurs", 50, 100, new String[] {"Id", "Nom", "Type", "Authentifie"});
+        ComposantTable composantTable = new ComposantTable("Liste des utilisateurs", 380, 500, new String[] {"Id", "Nom", "Type", "Authentifie"});
+        composantTable.mettreAJour(data);
+        this.add(composantTable);
 
+        this.setVisible(true);
     }
-}*/
+}
