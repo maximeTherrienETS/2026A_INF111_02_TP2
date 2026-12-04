@@ -1,5 +1,8 @@
 package vue;
 
+import controleur.ControleurAjoutLivre;
+import gestionnaireBibliotheque.GestionnaireBibliotheque;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -9,6 +12,7 @@ import java.awt.event.ActionListener;
 public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
     private JMenuItem miQuitter, miAjouterLivre, miAfficherLesStatistiques;
     private PanneauConsole panneauConsole;
+    private final GestionnaireBibliotheque model;
 
 
     private void configurerFenetrePrincipale() {
@@ -40,6 +44,7 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
     }
 
     public MiniServerBibliothequeUI() {
+        model = new GestionnaireBibliotheque();
         configurerFenetrePrincipale();
         initialiserComposants();
 
@@ -90,7 +95,7 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == miAjouterLivre){
-            new AjoutLivreDialogue(this);
+            new ControleurAjoutLivre(model, this);
         }
     }
 }
