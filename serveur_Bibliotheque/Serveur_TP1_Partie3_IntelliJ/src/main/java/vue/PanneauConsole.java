@@ -1,11 +1,13 @@
 package vue;
 
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
+import observer.Observable;
+import observer.Observateur;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class PanneauConsole extends JPanel {
+public class PanneauConsole extends JPanel implements Observateur {
     private JTextArea console;
     private final GestionnaireBibliotheque gestionnaireBibliotheque;
 
@@ -24,6 +26,9 @@ public class PanneauConsole extends JPanel {
         JScrollPane defilement = new JScrollPane(console);
         defilement.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
         add(defilement, BorderLayout.CENTER);
+
+        gestionnaireBibliotheque.ajouterObservateur(this);
+        ajouterMessage(gestionnaireBibliotheque.getDernierMessageActivite());
     }
 
     public void ajouterMessage(String message) {
@@ -31,6 +36,13 @@ public class PanneauConsole extends JPanel {
             console.append(message + "\n");
             console.setCaretPosition(console.getDocument().getLength());
         });
+    }
+
+    @Override
+    public void seMettreAJour(Observable observable) {
+        if (observable == gestionnaireBibliotheque) {
+            ajouterMessage(gestionnaireBibliotheque.getDernierMessageActivite());
+        }
     }
 }
 

@@ -1,7 +1,9 @@
 package vue;
 
+import com.atoudeft.serveur.Serveur;
 import controleur.ControleurAjoutLivre;
 import controleur.ControleurStatistiquesBibliotheque;
+import controleur.EcouteurMenuApplication;
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
 
 import javax.swing.*;
@@ -13,6 +15,8 @@ import java.awt.event.ActionListener;
 public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
     private JMenuItem miQuitter, miAjouterLivre, miAfficherLesStatistiques;
     private PanneauConsole panneauConsole;
+    private PanneauUtilisateurs panneauUtilisateurs;
+    private PanneauLivres panneauLivres;
     private final GestionnaireBibliotheque model;
 
 
@@ -31,10 +35,14 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
         miAfficherLesStatistiques = new JMenuItem("Afficher les statistiques");
         miQuitter = new JMenuItem("Quitter l'application");
 
+        miAjouterLivre.setActionCommand(EcouteurMenuApplication.ACTION_AJOUTER_LIVRE);
+        miAfficherLesStatistiques.setActionCommand(EcouteurMenuApplication.ACTION_STATISTIQUES);
+        EcouteurMenuApplication ecouteurMenu = new EcouteurMenuApplication(model, this);
+
         mApplication.add(miAjouterLivre);
-        miAjouterLivre.addActionListener(this);
+        miAjouterLivre.addActionListener(ecouteurMenu);
         mApplication.add(miAfficherLesStatistiques);
-        miAfficherLesStatistiques.addActionListener(this);
+        miAfficherLesStatistiques.addActionListener(ecouteurMenu);
         mApplication.addSeparator();
         mApplication.add(miQuitter);
         miQuitter.addActionListener(e -> System.exit(0));
@@ -46,22 +54,22 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
 
     }
 
-    public MiniServerBibliothequeUI() {
-        model = new GestionnaireBibliotheque();
+    public MiniServerBibliothequeUI(GestionnaireBibliotheque gestionnaireBibliotheque) {
+        model = gestionnaireBibliotheque;
         configurerFenetrePrincipale();
         initialiserComposants();
 
         JPanel jPanel = new JPanel(new GridLayout(1, 2));
-        PanneauUtilisateurs panneauUtilisateurs = new PanneauUtilisateurs(model);
+        panneauUtilisateurs = new PanneauUtilisateurs(model);
 
         jPanel.add(panneauUtilisateurs, BorderLayout.WEST);
-        PanneauLivres panneauLivres = new PanneauLivres(model);
+        panneauLivres = new PanneauLivres(model);
 
         jPanel.add(panneauLivres, BorderLayout.EAST);
         this.add(jPanel, BorderLayout.CENTER);
 
 
-        panneauConsole = new PanneauConsole(null);
+        panneauConsole = new PanneauConsole(model);
         panneauConsole.setPreferredSize(new Dimension(800, 150));
         this.add(panneauConsole, BorderLayout.SOUTH);
 
@@ -70,10 +78,14 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
     }
 
     public static void main(String[] args) {
+        GestionnaireBibliotheque gestionnaireBibliotheque = new GestionnaireBibliotheque();
+        Serveur serveur = new Serveur(com.atoudeft.serveur.Config.PORT_SERVEUR, gestionnaireBibliotheque);
+        serveur.demarrer();
+
         EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                new MiniServerBibliothequeUI().setVisible(true);
+                new MiniServerBibliothequeUI(gestionnaireBibliotheque).setVisible(true);
             }
         });
     }
