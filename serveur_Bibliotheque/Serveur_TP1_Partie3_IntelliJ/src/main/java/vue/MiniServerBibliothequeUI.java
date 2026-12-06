@@ -21,7 +21,7 @@ public class MiniServerBibliothequeUI extends JFrame implements ActionListener {
 
 
     private void configurerFenetrePrincipale() {
-        this.setSize(800, 500);
+        this.setSize(800, 600);
         this.setLocation(100, 100);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setTitle("Gestionnaire de bibliothèque");
