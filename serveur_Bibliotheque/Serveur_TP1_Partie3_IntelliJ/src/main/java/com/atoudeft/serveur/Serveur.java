@@ -23,6 +23,7 @@ import com.atoudeft.commun.thread.ThreadEcouteurDeTexte;
 import com.atoudeft.commun.evenement.Evenement;
 import com.atoudeft.commun.evenement.EvenementUtil;
 import com.atoudeft.commun.evenement.GestionnaireEvenement;
+import gestionnaireBibliotheque.GestionnaireBibliotheque;
 
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -55,6 +56,7 @@ public class Serveur implements Lecteur {
     private boolean demarre;
     //Écouteur qui gère les événements correspondant à l'arrivée de texte de clients :
     GestionnaireEvenement gestionnaireEvenementServeur;
+    private GestionnaireBibliotheque gestionnaireBibliotheque;
 
     /**
      * Crée un serveur qui va écouter sur le port spécifié.
@@ -62,7 +64,12 @@ public class Serveur implements Lecteur {
      * @param port int Port d'écoute du serveur
      */
     public Serveur(int port) {
+        this(port, new GestionnaireBibliotheque());
+    }
+
+    public Serveur(int port, GestionnaireBibliotheque gestionnaireBibliotheque) {
         this.port = port;
+        this.gestionnaireBibliotheque = gestionnaireBibliotheque;
     }
 
     /**
@@ -87,7 +94,7 @@ public class Serveur implements Lecteur {
              * les messages en majuscules. Dans le TP, le traitement de la
              * bibliotheque devra etre integre a ce niveau.
              */
-            gestionnaireEvenementServeur = new GestionnaireEvenementServeur(this);
+            gestionnaireEvenementServeur = new GestionnaireEvenementServeur(this, gestionnaireBibliotheque);
             demarre = true;
             return true;
         } catch (IOException e) {

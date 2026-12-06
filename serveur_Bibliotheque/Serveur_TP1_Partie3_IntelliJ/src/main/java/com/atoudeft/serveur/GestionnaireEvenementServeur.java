@@ -37,9 +37,9 @@ public class GestionnaireEvenementServeur implements GestionnaireEvenement {
      *
      * @param serveur Serveur Le serveur pour lequel ce gestionnaire gere des evenements
      */
-    public GestionnaireEvenementServeur(Serveur serveur) {
+    public GestionnaireEvenementServeur(Serveur serveur, GestionnaireBibliotheque gestionnaireBibliotheque) {
         this.serveur = serveur;
-        this.gestionnaireBibliotheque = new GestionnaireBibliotheque();
+        this.gestionnaireBibliotheque = gestionnaireBibliotheque;
     }
 
     /**
