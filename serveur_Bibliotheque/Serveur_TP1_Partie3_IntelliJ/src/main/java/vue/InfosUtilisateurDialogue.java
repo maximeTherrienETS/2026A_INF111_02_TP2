@@ -1,15 +1,12 @@
 package vue;
 
-<<<<<<< Updated upstream
 import gestionnaireBibliotheque.Emprunt;
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
 import gestionnaireBibliotheque.Reservation;
 import gestionnaireBibliotheque.Utilisateur;
 import observer.Observable;
 import observer.Observateur;
-=======
 import gestionnaireBibliotheque.*;
->>>>>>> Stashed changes
 
 import javax.swing.*;
 import java.awt.*;
@@ -118,15 +115,7 @@ public class InfosUtilisateurDialogue extends JDialog implements Observateur {
         jBoutonAnnuler.addActionListener(e -> dispose());
 
         this.add(jPanelBottom, BorderLayout.SOUTH);
-<<<<<<< Updated upstream
 
-        utilisateur = utilisateurChoisi;
-        gestionnaireBibliotheque.ajouterObservateur(this);
-        mettreAJour();
-
-
-=======
->>>>>>> Stashed changes
     }
 
     private void mettreAJour() {

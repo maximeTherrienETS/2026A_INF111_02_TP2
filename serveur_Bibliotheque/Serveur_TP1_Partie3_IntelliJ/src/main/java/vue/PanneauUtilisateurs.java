@@ -42,11 +42,15 @@ public class PanneauUtilisateurs extends JPanel implements Observateur {
         ComposantTable composantTable = new ComposantTable("Liste des utilisateurs", 380, 500, new String[] {"Id", "Nom", "Type", "Authentifie"});
         composantTable.mettreAJour(data);
         composantTable.enregistrerEcouteur(new MouseAdapter() {
+
             @Override
             public void mouseClicked(MouseEvent e) {
                 super.mouseClicked(e);
-                JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(composantTable);
-                new EcouteurListeUtilisateurs(panneauUtilisateurs, parent, composantTable.ligneSelectionnee(), gestionnaireBibliotheque);
+
+                if (e.getClickCount() == 2) {
+                    JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(composantTable);
+                    new EcouteurListeUtilisateurs(panneauUtilisateurs, parent, composantTable.ligneSelectionnee(), gestionnaireBibliotheque);
+                }
             }
         });
         this.add(composantTable);
