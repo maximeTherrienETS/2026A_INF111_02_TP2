@@ -1,8 +1,9 @@
 package gestionnaireBibliotheque;
 
+import java.util.Iterator;
 import java.util.PriorityQueue;
 
-public class FilePrioriteReservations {
+public class FilePrioriteReservations implements Iterable<Reservation> {
     private PriorityQueue<Reservation> reservations;
 
     public FilePrioriteReservations() {
@@ -27,6 +28,11 @@ public class FilePrioriteReservations {
 
     public int taille() {
         return reservations.size();
+    }
+
+    @Override
+    public Iterator<Reservation> iterator() {
+        return reservations.iterator();
     }
 
 
