@@ -7,6 +7,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import java.awt.*;
+import java.awt.event.MouseListener;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -38,32 +39,10 @@ public class ComposantTable extends JPanel {
         jScrollPane.setBorder(BorderFactory.createTitledBorder(titre));
         jScrollPane.setPreferredSize(new Dimension(largeur, hauteur));
         this.add(jScrollPane);
+    }
 
-
-
-        //Object[][] donnees = new Object[listeUtilisateurs.size()][];
-        //int cpt = 0;
-
-        /*for (Map.Entry<Integer, Utilisateur> utilisateur : listeUtilisateurs.entrySet()) {
-            String estAuthentifie;
-
-            Integer key = utilisateur.getKey();
-
-            if (listeUtilisateursAuthentifie.containsKey(key)) {
-                estAuthentifie = "Oui";
-            } else {
-                estAuthentifie = "Non";
-            }
-
-            Utilisateur donneeUtilisateur = utilisateur.getValue();
-
-            donnees[cpt] = new Object[] { key, donneeUtilisateur.getNom(), donneeUtilisateur.getTypeUtilisateur().toString(), estAuthentifie };
-            cpt++;
-        }*/
-
-
-
-        //jScrollPane = new JScrollPane(table);
+    public void enregistrerEcouteur(MouseListener ml) {
+        this.table.addMouseListener(ml);
     }
 
     public int ligneSelectionnee() {

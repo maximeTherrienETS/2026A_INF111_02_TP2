@@ -1,6 +1,7 @@
 package vue;
 
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
+import gestionnaireBibliotheque.ListeLivres;
 import gestionnaireBibliotheque.Livre;
 
 import javax.swing.*;
@@ -12,7 +13,6 @@ public class PanneauLivres extends JPanel {
 
     public PanneauLivres(GestionnaireBibliotheque gestionnaireBibliotheque) {
         this.gestionnaireBibliotheque = gestionnaireBibliotheque;
-
         Vector<Vector<String>> data = new Vector<>();
 
         for (Livre livre : this.gestionnaireBibliotheque.getLivres()) {
