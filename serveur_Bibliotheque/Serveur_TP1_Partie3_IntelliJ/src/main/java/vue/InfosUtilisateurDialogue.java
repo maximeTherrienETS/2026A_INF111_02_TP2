@@ -25,6 +25,7 @@ public class InfosUtilisateurDialogue extends JDialog implements Observateur {
         this.gestionnaireBibliotheque = gestionnaireBibliotheque;
         configurerFenetrePrincipal(parent);
         initialiserComposants(parent);
+        gestionnaireBibliotheque.ajouterObservateur(this);
     }
 
     public void configurerFenetrePrincipal(JFrame parent) {
