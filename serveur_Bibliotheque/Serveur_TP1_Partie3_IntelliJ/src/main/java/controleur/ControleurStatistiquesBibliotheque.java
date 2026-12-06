@@ -17,7 +17,7 @@ public class ControleurStatistiquesBibliotheque implements Observateur {
     public ControleurStatistiquesBibliotheque(GestionnaireBibliotheque model, JFrame parent){
         this.model = model;
         this.parent = parent;
-        dialogue = new StatistiquesBibliothequeDialogue(parent, getDonnees());
+        dialogue = new StatistiquesBibliothequeDialogue(parent, getDonnees(model));
         model.ajouterObservateur(this);
         ouvrirDialogue();
     }
@@ -26,7 +26,7 @@ public class ControleurStatistiquesBibliotheque implements Observateur {
         dialogue.setVisible(true);
     }
 
-    public Vector<Vector<String>> getDonnees(){
+    public Vector<Vector<String>> getDonnees(GestionnaireBibliotheque model){
         Vector<Vector<String>> data = new Vector<>();
         Vector<String> row = new Vector<>();
         ListeLivres livres = model.getLivres();
@@ -87,8 +87,6 @@ public class ControleurStatistiquesBibliotheque implements Observateur {
 
     @Override
     public void seMettreAJour(Observable observable) {
-        if (observable == model) {
-            dialogue.mettreAJour(getDonnees());
-        }
+        dialogue.mettreAJour(getDonnees((GestionnaireBibliotheque)observable));
     }
 }

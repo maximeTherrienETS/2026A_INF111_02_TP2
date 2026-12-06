@@ -116,6 +116,9 @@ public class InfosUtilisateurDialogue extends JDialog implements Observateur {
 
         this.add(jPanelBottom, BorderLayout.SOUTH);
 
+        utilisateur = utilisateurChoisi;
+        gestionnaireBibliotheque.ajouterObservateur(this);
+        mettreAJour();
     }
 
     private void mettreAJour() {
