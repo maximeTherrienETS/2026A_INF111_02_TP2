@@ -18,6 +18,7 @@ public class ControleurStatistiquesBibliotheque implements Observateur {
         this.model = model;
         this.parent = parent;
         dialogue = new StatistiquesBibliothequeDialogue(parent, getDonnees());
+        model.ajouterObservateur(this);
         ouvrirDialogue();
     }
 
@@ -86,6 +87,8 @@ public class ControleurStatistiquesBibliotheque implements Observateur {
 
     @Override
     public void seMettreAJour(Observable observable) {
-        
+        if (observable == model) {
+            dialogue.mettreAJour(getDonnees());
+        }
     }
 }

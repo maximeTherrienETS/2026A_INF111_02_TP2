@@ -3,6 +3,8 @@ package vue;
 import controleur.EcouteurListeUtilisateurs;
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
 import gestionnaireBibliotheque.Utilisateur;
+import observer.Observable;
+import observer.Observateur;
 
 import javax.crypto.spec.PSource;
 import javax.swing.*;
@@ -12,7 +14,7 @@ import java.awt.event.MouseEvent;
 import java.util.*;
 import java.util.List;
 
-public class PanneauUtilisateurs extends JPanel {
+public class PanneauUtilisateurs extends JPanel implements Observateur {
     private final GestionnaireBibliotheque gestionnaireBibliotheque;
     private ComposantTable tableUtilisateurs;
     private Map<Integer, Utilisateur> utilisateurAffiches;
@@ -48,8 +50,33 @@ public class PanneauUtilisateurs extends JPanel {
             }
         });
         this.add(composantTable);
+        tableUtilisateurs = composantTable;
+        gestionnaireBibliotheque.ajouterObservateur(this);
 
         this.setVisible(true);
+    }
+
+    @Override
+    public void seMettreAJour(Observable observable) {
+        if (observable == gestionnaireBibliotheque) {
+            Vector<Vector<String>> data = new Vector<>();
+
+            for (Utilisateur utilisateur : utilisateurAffiches.values()) {
+                Vector<String> row = new Vector<>();
+                row.add(Integer.toString(utilisateur.getId()));
+                row.add(utilisateur.getNom());
+                row.add(utilisateur.getTypeUtilisateur().toString());
+                row.add(this.utilisateursAuthentifie.containsValue(utilisateur) ? "Oui" : "Non");
+                data.add(row);
+            }
+
+            EventQueue.invokeLater(new Runnable() {
+                @Override
+                public void run() {
+                    tableUtilisateurs.mettreAJour(data);
+                }
+            });
+        }
     }
 
 
