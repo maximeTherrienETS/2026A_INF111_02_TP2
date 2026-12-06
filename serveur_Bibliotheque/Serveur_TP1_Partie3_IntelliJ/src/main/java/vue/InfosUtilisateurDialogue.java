@@ -1,18 +1,23 @@
 package vue;
 
+import gestionnaireBibliotheque.Emprunt;
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
+import gestionnaireBibliotheque.Reservation;
 import gestionnaireBibliotheque.Utilisateur;
+import observer.Observable;
+import observer.Observateur;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.Vector;
 
-public class InfosUtilisateurDialogue extends JDialog {
+public class InfosUtilisateurDialogue extends JDialog implements Observateur {
     private final GestionnaireBibliotheque gestionnaireBibliotheque;
     private final int idUtilisateur;
     private ComposantTable grilleEmpruntsEnCours;
     private ComposantTable grilleEmpruntsTermines;
     private ComposantTable grilleReserva;
+    private Utilisateur utilisateur;
 
     public InfosUtilisateurDialogue(JFrame parent, int idUtilisateur, GestionnaireBibliotheque gestionnaireBibliotheque) {
         super(parent, "Information d'utilisateurs");
@@ -81,7 +86,58 @@ public class InfosUtilisateurDialogue extends JDialog {
 
         this.add(jPanelBottom, BorderLayout.SOUTH);
 
+        utilisateur = utilisateurChoisi;
+        gestionnaireBibliotheque.ajouterObservateur(this);
+        mettreAJour();
 
 
+    }
+
+    private void mettreAJour() {
+        Vector<Vector<String>> donneesEnCours = new Vector<>();
+        for (Emprunt emprunt : utilisateur.getEmpruntsEnCours()) {
+            Vector<String> row = new Vector<>();
+            row.add(Integer.toString(emprunt.getId()));
+            row.add(emprunt.getLivre().getTitre());
+            row.add(Integer.toString(emprunt.getJourEmprunt()));
+            row.add(Integer.toString(emprunt.getJourRetourPrevu()));
+            row.add(emprunt.getStatut().toString());
+            donneesEnCours.add(row);
+        }
+
+        Vector<Vector<String>> donneesTermines = new Vector<>();
+        for (Emprunt emprunt : utilisateur.getEmpruntsTermines()) {
+            Vector<String> row = new Vector<>();
+            row.add(Integer.toString(emprunt.getId()));
+            row.add(emprunt.getLivre().getTitre());
+            row.add(Integer.toString(emprunt.getJourRetour()));
+            row.add(emprunt.getStatut().toString());
+            donneesTermines.add(row);
+        }
+
+        Vector<Vector<String>> donneesReservations = new Vector<>();
+        for (Reservation reservation : utilisateur.getReservations()) {
+            Vector<String> row = new Vector<>();
+            row.add(Integer.toString(reservation.getId()));
+            row.add(reservation.getLivre().getTitre());
+            row.add(reservation.getStatut().toString());
+            donneesReservations.add(row);
+        }
+
+        EventQueue.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                grilleEmpruntsEnCours.mettreAJour(donneesEnCours);
+                grilleEmpruntsTermines.mettreAJour(donneesTermines);
+                grilleReserva.mettreAJour(donneesReservations);
+            }
+        });
+    }
+
+    @Override
+    public void seMettreAJour(Observable observable) {
+        if (observable == gestionnaireBibliotheque) {
+            mettreAJour();
+        }
     }
 }
