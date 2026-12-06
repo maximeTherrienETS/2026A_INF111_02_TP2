@@ -1,11 +1,15 @@
 package vue;
 
+<<<<<<< Updated upstream
 import gestionnaireBibliotheque.Emprunt;
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
 import gestionnaireBibliotheque.Reservation;
 import gestionnaireBibliotheque.Utilisateur;
 import observer.Observable;
 import observer.Observateur;
+=======
+import gestionnaireBibliotheque.*;
+>>>>>>> Stashed changes
 
 import javax.swing.*;
 import java.awt.*;
@@ -66,12 +70,41 @@ public class InfosUtilisateurDialogue extends JDialog implements Observateur {
         jPanelDroite.setVisible(true);
 
         this.grilleEmpruntsEnCours = new ComposantTable("Emprunts en cours", 300, 750, new String[] {"Id", "Livre", "Jour", "Retour", "Statut"});
+
+        /*Vector<Vector<String>> dataEmprunt = new Vector<>();
+        Vector<Vector<String>> dataEmpruntTermines = new Vector<>();
+        Vector<Vector<String>> dataReservationTermines = new Vector<>();
+
+        for (Emprunt emprunt : utilisateurChoisi.getEmpruntsEnCours()) {
+            Vector<String> row = new Vector<>();
+            row.add(Integer.toString(emprunt.getId()));
+            row.add(emprunt.getLivre().getTitre());
+            row.add(Integer.toString(emprunt.getJourEmprunt()));
+            row.add(Integer.toString(emprunt.getJourRetour()));
+            row.add(emprunt.getStatut().toString());
+            dataEmprunt.add(row);
+        }*/
+
+        //this.grilleEmpruntsEnCours.mettreAJour(dataEmprunt);
         jPanelDroite.add(this.grilleEmpruntsEnCours, BorderLayout.EAST);
 
         this.grilleEmpruntsTermines = new ComposantTable("Emprunts termines", 300, 750, new String[] {"Id", "Livre", "Jour Retour", "Statut"});
+
+
+        /*for (Emprunt emprunt : utilisateurChoisi.getEmpruntsTermines()) {
+            Vector<String> row = new Vector<>();
+            row.add(Integer.toString(emprunt.getId()));
+            row.add(emprunt.getLivre().getTitre());
+            row.add(Integer.toString(emprunt.getJourRetour()));
+            row.add(emprunt.getStatut().toString());
+            dataEmpruntTermines.add(row);
+        }
+
+        this.grilleEmpruntsTermines.mettreAJour(dataEmpruntTermines);*/
         jPanelDroite.add(this.grilleEmpruntsTermines, BorderLayout.CENTER);
 
         this.grilleReserva = new ComposantTable("Reservations", 300, 750, new String[] {"Id", "Livre", "Statut"});
+
         jPanelDroite.add(this.grilleReserva, BorderLayout.WEST);
 
         this.add(jPanelDroite, BorderLayout.EAST);
@@ -86,12 +119,15 @@ public class InfosUtilisateurDialogue extends JDialog implements Observateur {
         jBoutonAnnuler.addActionListener(e -> dispose());
 
         this.add(jPanelBottom, BorderLayout.SOUTH);
+<<<<<<< Updated upstream
 
         utilisateur = utilisateurChoisi;
         gestionnaireBibliotheque.ajouterObservateur(this);
         mettreAJour();
 
 
+=======
+>>>>>>> Stashed changes
     }
 
     private void mettreAJour() {
